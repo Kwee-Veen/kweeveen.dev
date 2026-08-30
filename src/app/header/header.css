@@ -5,3 +5,7 @@
 .language-button-group{
   border-radius: 18px;
 }
+
+mat-toolbar {
+  font-weight: 400;
+}
