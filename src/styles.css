@@ -1,3 +1,12 @@
+@import url(
+  'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@200;300;400;500;600;700&family=Noto+Sans+JP:wght@400;700&display=swap'
+);
+
+html,
+body {
+  font-family: 'Plus Jakarta Sans', 'Noto Sans JP', sans-serif;
+}
+
 html {
   scroll-behavior: smooth
 }
@@ -8,13 +17,13 @@ html {
 }
 
 .name{
-  font-size: 1.4rem;
-  font-weight: light;
+  font-size: 1.2rem;
+  font-weight: 600;
 }
 
 .job-title {
-  font-size: 1rem;
-  font-weight: lighter;
+  font-size: 0.9rem;
+  font-weight: 300;
 }
 
 .spacer {
