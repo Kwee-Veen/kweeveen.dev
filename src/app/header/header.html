@@ -3,28 +3,20 @@
 
   <span class="spacer"></span>
 
-  <a mat-button href="#about">About</a>
-
-  <a mat-button href="#summary">Summary</a>
-
-  <a mat-button href="#skills">Skills</a>
-
-  <a mat-button href="#projects">Projects</a>
-
-  <a mat-button href="#experience">Experience</a>
-
-  <a mat-button href="#education">Education</a>
-
-  <a mat-button href="#contact">Contact</a>
+  @for (item of nav; track item.id) {
+    <a mat-button [href]="'#' + item.id">{{ item.label[language.lang()] }}</a>
+  }
 
   <span class="spacer"></span>
 
-  <mat-button-toggle-group class="language-button-group">
-    <mat-button-toggle mat-button value="en" class="language-button">
+  <mat-button-toggle-group class="language-button-group" [value]="language.lang()" 
+    (change)="language.lang.set($event.value)" aria-label="Language / 言語">
+
+    <mat-button-toggle value="en" class="language-button" aria-label="English">
        🇬🇧
     </mat-button-toggle>
 
-    <mat-button-toggle mat-button value="ja" class="language-button">
+    <mat-button-toggle value="ja" class="language-button" aria-label="日本語">
        🇯🇵
     </mat-button-toggle>
 

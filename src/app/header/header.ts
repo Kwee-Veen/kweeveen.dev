@@ -4,6 +4,7 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import { Language } from '../services/language';
+import { NavigationContent } from '../content/header-content';
 
 @Component({
   imports: [MatToolbarModule, MatButtonModule, MatIconModule, MatButtonToggleModule],
@@ -12,9 +13,6 @@ import { Language } from '../services/language';
   templateUrl: './header.html',
 })
 export class Header {
-  protected lang = inject(Language).lang;
-
-  constructor() {
-    console.log(this.lang());
-  }
+  language = inject(Language);
+  nav = NavigationContent;
 }
