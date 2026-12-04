@@ -17,8 +17,4 @@ export class Header {
   constructor() {
     console.log(this.lang());
   }
-
-  public onLanguageChange(): void {
-    console.log(this.lang());
-  }
 }
