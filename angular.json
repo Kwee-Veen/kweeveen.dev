@@ -53,7 +53,6 @@
               "@fontsource/plus-jakarta-sans/300.css",
               "@fontsource/plus-jakarta-sans/400.css",
               "@fontsource/plus-jakarta-sans/600.css",
-              "@fontsource/noto-sans-jp/300.css",
               "@fontsource/noto-sans-jp/400.css",
               "@fontsource/noto-sans-jp/600.css",
               "src/material-theme.scss",

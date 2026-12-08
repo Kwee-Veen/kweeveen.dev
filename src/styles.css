@@ -8,6 +8,11 @@ html {
   scroll-behavior: smooth
 }
 
+
+section { 
+  scroll-margin-top: 64px; 
+}
+
 .name-column {
   color: var(--color-text-muted); 
   display: flex;
