@@ -23,3 +23,10 @@ mat-toolbar {
 :host(.header--hidden) { 
   transform: translateY(-100%); 
 }
+
+/* makes the nav links disappear on small screens or mobiles */
+@media (max-width: 900px) {
+  .nav-link { 
+    display: none; 
+  }
+}

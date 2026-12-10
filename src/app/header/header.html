@@ -4,7 +4,7 @@
   <span class="spacer"></span>
 
   @for (item of nav; track item.id) {
-    <a mat-button [href]="'#' + item.id">{{ item.label[language.lang()] }}</a>
+    <a mat-button class="nav-link" [href]="'#' + item.id">{{ item.label[language.lang()] }}</a>
   }
 
   <span class="spacer"></span>
