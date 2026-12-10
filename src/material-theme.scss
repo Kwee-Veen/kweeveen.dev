@@ -2,6 +2,7 @@
 
 html {
   height: 100%;
+  color-scheme: light dark; 
   @include mat.theme(
     (
       color: (
@@ -18,12 +19,17 @@ h1, h2, h3 {
   line-height: 1.2;
 }
 
+body {
+  background: var(--mat-sys-surface);
+  color: var(--mat-sys-on-surface);
+}
+
 // sets alternating colours for each section
 :root {
   --content-max-width: 1000px;
   --section-padding-y: 60px;
   --section-padding-x: 12px;
 
-  --color-bg-alt: #eef2f7;
-  --color-text-muted: #5f6368;
+  --color-bg-alt: light-dark(#F0F3FA, #1B1E22);
+  --color-text-muted: var(--mat-sys-on-surface-variant);
 }

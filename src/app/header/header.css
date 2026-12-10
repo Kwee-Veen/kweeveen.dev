@@ -8,6 +8,7 @@
 
 mat-toolbar {
   font-weight: 400;
+  border-bottom: 1px solid var(--mat-sys-outline-variant);
 }
 
 
