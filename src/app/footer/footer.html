@@ -1,8 +1,13 @@
 <mat-toolbar>
-  <span class="name-column">
-    <div class="name">Caoimhín Arnott</div>
-    <div class="job-title">Software Engineer</div>
-  </span>
+  <div class="name-column footer-text">
+    <span class="title">{{ profile.name[language.lang()] }}</span>
+    @if (language.lang() === 'ja') { <span class="subtitle">{{ profile.name.en }}</span> }
+    @else { <span class="subtitle">{{ profile.jobTitle[language.lang()] }}</span> }
+  </div>
 
   <span class="spacer"></span>
+
+  @if (language.lang() === 'ja') { 
+    <div class="footer-text">{{ profile.jobTitle[language.lang()] }}</div> 
+  }
 </mat-toolbar>

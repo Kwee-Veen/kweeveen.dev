@@ -1,5 +1,9 @@
 <mat-toolbar>
-  <div class="name">Caoimhín Arnott</div>
+  <div class="name-column">
+    <span class="title">{{ profile.name[language.lang()] }}</span>
+    @if (language.lang() === 'ja') { <span class="subtitle">{{ profile.name.en }}</span> }
+    @else { <span class="subtitle">{{ profile.jobTitle[language.lang()] }}</span> }
+  </div>
 
   <span class="spacer"></span>
 

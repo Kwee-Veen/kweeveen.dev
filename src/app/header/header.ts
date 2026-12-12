@@ -4,7 +4,8 @@ import { MatIconModule } from '@angular/material/icon';
 import { MatToolbarModule } from '@angular/material/toolbar';
 import {MatButtonToggleModule} from '@angular/material/button-toggle';
 import { Language } from '../services/language';
-import { NavigationContent } from './header-content';
+import { NavigationContent, NavigationInterface } from './header-content';
+import { ProfileContent, ProfileInterface } from './../profile-content';
 
 @Component({
   imports: [MatToolbarModule, MatButtonModule, MatIconModule, MatButtonToggleModule],
@@ -19,9 +20,11 @@ import { NavigationContent } from './header-content';
   },
 
 })
+
 export class Header {
   language = inject(Language);
-  nav = NavigationContent;
+  nav: NavigationInterface[] = NavigationContent;
+  profile: ProfileInterface = ProfileContent;
 
   protected hidden = signal(false);
   private lastY = 0;
@@ -30,8 +33,8 @@ export class Header {
   onScroll() {
     const y = window.scrollY;
 
-    // ignore scroll changes smaller than 10 pixels to smooth things out
-    if (Math.abs(y - this.lastY) < 10) { 
+    // ignore scroll changes smaller than 5 pixels to smooth things out
+    if (Math.abs(y - this.lastY) < 5) { 
       return;
     }
 
