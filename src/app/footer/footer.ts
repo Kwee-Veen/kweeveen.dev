@@ -1,5 +1,7 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
+import { ProfileContent, ProfileInterface } from './../profile-content';
+import { Language } from '../services/language';
 
 @Component({
     imports: [MatToolbarModule],
@@ -8,4 +10,8 @@ import { MatToolbarModule } from '@angular/material/toolbar';
   styleUrl: './footer.css',
   templateUrl: './footer.html',
 })
-export class Footer {}
+
+export class Footer {
+  language = inject(Language);
+  profile: ProfileInterface = ProfileContent;
+}

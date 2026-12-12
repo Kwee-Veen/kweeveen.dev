@@ -1,6 +1,11 @@
-import { Text } from '../services/language';
+import { BilingualText } from '../services/language';
 
-export const NavigationContent: { id: string; label: Text }[] = [
+export interface NavigationInterface {
+  id: string; 
+  label: BilingualText
+}
+
+export const NavigationContent: NavigationInterface[] = [
   { id: 'summary',    label: { en: 'Summary',      ja: '概要' } },
   { id: 'skills',     label: { en: 'Skills',       ja: 'スキル' } },
   { id: 'projects',   label: { en: 'Projects',     ja: 'プロジェクト' } },

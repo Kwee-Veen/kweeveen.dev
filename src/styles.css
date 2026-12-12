@@ -14,19 +14,21 @@ section {
 }
 
 .name-column {
-  color: var(--color-text-muted); 
   display: flex;
   flex-direction: column;
 }
 
-.name{
+.footer-text {
+  color: var(--color-text-muted); 
+}
+
+.title{
   font-size: 1.2rem;
   font-weight: 600;
 }
 
-.job-title {
-  font-size: 0.9rem;
-  font-weight: 300;
+.subtitle {
+  font-size: 0.85rem;
 }
 
 .spacer {
