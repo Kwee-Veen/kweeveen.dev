@@ -16,19 +16,17 @@ section {
 .name-column {
   display: flex;
   flex-direction: column;
-}
-
-.footer-text {
-  color: var(--color-text-muted); 
+  gap: 0.2rem;
 }
 
 .title{
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   font-weight: 600;
 }
 
 .subtitle {
-  font-size: 0.85rem;
+  font-size: 0.95rem;
+  color: var(--color-text-muted); 
 }
 
 .spacer {
