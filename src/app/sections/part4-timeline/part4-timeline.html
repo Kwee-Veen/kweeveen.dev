@@ -1,10 +1,10 @@
-<section id="timeline" class="page-section page-section--alt">
-  <div class="page-section__inner">
+<section id="timeline" class="page-section">
+  <div class="page-section-inner">
     <h2>{{ content.title[lang()] }}</h2>
 
-    <div class="scroller">
+    <div class="timeline-container">
       <div class="timeline">
-        <div class="axis">
+        <div class="time-axis">
           @for (year of years; track year) {
             <span class="year">{{ year }}</span>
           }
