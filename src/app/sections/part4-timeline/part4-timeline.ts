@@ -13,7 +13,7 @@ export class Part4Timeline {
   protected readonly content: TimelineContent = Timeline;
 
   private readonly currentYear = new Date().getFullYear();
-  private readonly currentMonth = new Date().getMonth() + 1;
+  private readonly currentMonth = new Date().getMonth() + 1; // the +1 accounts for the fact that getMonth() returns 0-11
 
   protected readonly years = this.yearsToShow();
 
@@ -23,7 +23,8 @@ export class Part4Timeline {
       entry.endMonth ?? this.currentMonth,
     );
     const oldestColumn = this.monthColumn(entry.startYear, entry.startMonth);
-    return `${newestColumn} / ${oldestColumn + 1}`;
+
+    return `${newestColumn} / ${oldestColumn + 1}`; // the +1 accounts for the end column; it'd otherwise be excluded.
   }
 
   // Newest first: December of the current year is column 1

@@ -1,14 +1,18 @@
-.scroller {
-  overflow-x: auto;
-  scrollbar-color: var(--mat-sys-outline) transparent;
-  padding: 16px;
+.timeline-container {
+  padding: 12px 8px 16px 10px;
   border-radius: 12px;
-  background: var(--mat-sys-surface);
+  overflow-x: auto;
+  background: var(--color-bg-alt);
+  scrollbar-color: var(--mat-sys-outline) transparent;
 }
 
 .timeline {
-  --month-width: 16px;
   width: max-content;
+
+  /*  '--' defines this like a css variable, to calculate sizes in a few places */
+  --month-width: 16px;
+
+  /* this background makes the vertical grid lines for the years */
   background: repeating-linear-gradient(
     to right,
     var(--mat-sys-outline-variant) 0 1px,
@@ -16,23 +20,32 @@
   );
 }
 
-.axis {
+.time-axis {
   display: flex;
+
+  /* these allow years to shrink width-wise, for example to show half-years*/
+  contain: inline-size;
+  overflow: hidden;
 }
 
 .year {
-  box-sizing: border-box;
-  width: calc(var(--month-width) * 12);
   padding-left: 6px;
+  width: calc(var(--month-width) * 12);
+  font-size: 0.95rem;
+  box-sizing: border-box;
+  
+  /* prevents the years ('2020' label etc) from drifting horizontally if a year gets partly shrunk */
+  flex-shrink: 0;
 }
 
+/* 'Work' and 'Education' labels. Sticky so they don't scroll. */
 .track-label {
   position: sticky;
   left: 0;
   width: max-content;
   margin: 20px 0 6px;
   padding-left: 6px;
-  font-size: 1rem;
+  font-size: 0.95rem;
   color: var(--color-text-muted);
 }
 
@@ -41,17 +54,19 @@
   grid-auto-columns: var(--month-width);
 }
 
+/* 'Software Engineer', 'Computer Science (HDip)' etc  */
 .entry {
   margin-right: 2px;
   padding: 6px 8px;
   border-radius: 6px;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   background: var(--mat-sys-primary-container);
   color: var(--mat-sys-on-primary-container);
 }
 
+/* 'Dataworks Ltd', 'South East Technological University' etc */
 .organisation {
   display: block;
-  font-size: 0.8rem;
+  font-size: 0.75rem;
   opacity: 0.8;
 }

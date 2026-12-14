@@ -27,7 +27,7 @@ export const Timeline: TimelineContent = {
       entries: [
         {
           label: { en: 'Software Engineer', ja: 'ソフトウェアエンジニア' },
-          organisation: { en: 'Dataworks', ja: 'Dataworks' },
+          organisation: { en: 'Dataworks Ltd.', ja: 'Dataworks Ltd.' },
           startYear: 2024,
           startMonth: 6,
         },

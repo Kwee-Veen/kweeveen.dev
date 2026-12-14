@@ -24,12 +24,15 @@ body {
   color: var(--mat-sys-on-surface);
 }
 
-// sets alternating colours for each section
 :root {
-  --content-max-width: 1000px;
+  // sets padding for 'page-section' class
   --section-padding-y: 60px;
   --section-padding-x: 12px;
 
+    // sets width for 'page-section-inner' class
+  --content-max-width: 1000px;
+
+  // sets alternating colours for each section
   --color-bg-alt: light-dark(#F0F3FA, #1B1E22);
   --color-text-muted: light-dark(#5E6473, #8E939B);
 }

@@ -34,7 +34,7 @@ section {
 }
 
 .page-section {
-  padding: var(--section-padding-y) var(--section-padding-x);
+  padding: var(--section-padding-y) var(--section-padding-x); /* from material-theme.scss */
   display: flex;
   justify-content: center;
 }
@@ -43,12 +43,13 @@ section {
   background-color: var(--color-bg-alt);
 }
 
-.page-section__inner {
+.page-section-inner {
   width: 100%;
-  max-width: var(--content-max-width);
+  max-width: var(--content-max-width); /* from material-theme.scss */
 }
 
-/* overwrites the margin for the first h2 in each section. Can be a bit around 18-20px, and adds a bit of bloating IMO. */
-.page-section__inner h2:first-child {
+/* overwrites the margin for the first h2 in each section. 
+Can be a bit around 18-20px, and adds a bit of bloating IMO. */
+.page-section-inner h2:first-child {
   margin-top: 0;
 }
