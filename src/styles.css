@@ -16,7 +16,7 @@ section {
 .name-column {
   display: flex;
   flex-direction: column;
-  gap: 0.2rem;
+  gap: 0.1rem;
 }
 
 .title{
