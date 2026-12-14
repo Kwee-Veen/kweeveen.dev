@@ -1,0 +1,57 @@
+.scroller {
+  overflow-x: auto;
+  scrollbar-color: var(--mat-sys-outline) transparent;
+  padding: 16px;
+  border-radius: 12px;
+  background: var(--mat-sys-surface);
+}
+
+.timeline {
+  --month-width: 16px;
+  width: max-content;
+  background: repeating-linear-gradient(
+    to right,
+    var(--mat-sys-outline-variant) 0 1px,
+    transparent 1px calc(var(--month-width) * 12)
+  );
+}
+
+.axis {
+  display: flex;
+}
+
+.year {
+  box-sizing: border-box;
+  width: calc(var(--month-width) * 12);
+  padding-left: 6px;
+}
+
+.track-label {
+  position: sticky;
+  left: 0;
+  width: max-content;
+  margin: 20px 0 6px;
+  padding-left: 6px;
+  font-size: 1rem;
+  color: var(--color-text-muted);
+}
+
+.track {
+  display: grid;
+  grid-auto-columns: var(--month-width);
+}
+
+.entry {
+  margin-right: 2px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  background: var(--mat-sys-primary-container);
+  color: var(--mat-sys-on-primary-container);
+}
+
+.organisation {
+  display: block;
+  font-size: 0.8rem;
+  opacity: 0.8;
+}

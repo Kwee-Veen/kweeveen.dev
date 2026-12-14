@@ -1,0 +1,27 @@
+<section id="timeline" class="page-section page-section--alt">
+  <div class="page-section__inner">
+    <h2>{{ content.title[lang()] }}</h2>
+
+    <div class="scroller">
+      <div class="timeline">
+        <div class="axis">
+          @for (year of years; track year) {
+            <span class="year">{{ year }}</span>
+          }
+        </div>
+
+        @for (row of content.tracks; track row) {
+          <h3 class="track-label">{{ row.label[lang()] }}</h3>
+          <div class="track">
+            @for (entry of row.entries; track entry) {
+              <div class="entry" [style.grid-column]="gridColumn(entry)">
+                {{ entry.label[lang()] }}
+                <span class="organisation">{{ entry.organisation[lang()] }}</span>
+              </div>
+            }
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,45 @@
+import { Component, inject } from '@angular/core';
+import { Language } from '../../services/language';
+import { Timeline, TimelineContent, TimelineEntry } from './part4-content';
+
+@Component({
+  imports: [],
+  selector: 'app-part4-timeline',
+  styleUrl: './part4-timeline.css',
+  templateUrl: './part4-timeline.html',
+})
+export class Part4Timeline {
+  protected lang = inject(Language).lang;
+  protected readonly content: TimelineContent = Timeline;
+
+  private readonly currentYear = new Date().getFullYear();
+  private readonly currentMonth = new Date().getMonth() + 1;
+
+  protected readonly years = this.yearsToShow();
+
+  protected gridColumn(entry: TimelineEntry): string {
+    const newestColumn = this.monthColumn(
+      entry.endYear ?? this.currentYear,
+      entry.endMonth ?? this.currentMonth,
+    );
+    const oldestColumn = this.monthColumn(entry.startYear, entry.startMonth);
+    return `${newestColumn} / ${oldestColumn + 1}`;
+  }
+
+  // Newest first: December of the current year is column 1
+  private monthColumn(year: number, month: number): number {
+    const yearsAgo = this.currentYear - year;
+    return yearsAgo * 12 + (13 - month);
+  }
+
+  private yearsToShow(): number[] {
+    const entries = this.content.tracks.flatMap((track) => track.entries);
+    const oldestYear = Math.min(...entries.map((entry) => entry.startYear));
+
+    const years = [];
+    for (let year = this.currentYear; year >= oldestYear; year--) {
+      years.push(year);
+    }
+    return years;
+  }
+}
