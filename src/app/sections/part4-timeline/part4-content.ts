@@ -1,4 +1,6 @@
 import { BilingualText } from '../../services/language';
+import { Education } from '../part6-education/part6-content';
+import { TIMELINE_FROM_YEAR } from '../../app.config';
 
 export interface TimelineEntry {
   label: BilingualText;
@@ -20,7 +22,7 @@ export interface TimelineContent {
 }
 
 export const Timeline: TimelineContent = {
-  title: { en: 'Timeline', ja: '経歴' },
+  title: { en: 'Timeline', ja: '直近の経歴' },
   tracks: [
     {
       label: { en: 'Work', ja: '職歴' },
@@ -59,24 +61,9 @@ export const Timeline: TimelineContent = {
     },
     {
       label: { en: 'Education', ja: '学歴' },
-      entries: [
-        {
-          label: { en: 'Computer Science (HDip)', ja: '計算機科学（高等ディプロマ）' },
-          organisation: { en: 'South East Technological University', ja: '南東工科大学' },
-          startYear: 2023,
-          startMonth: 1,
-          endYear: 2025,
-          endMonth: 5,
-        },
-        {
-          label: { en: 'Biomedical Sciences (MSc)', ja: '生物医学（修士）' },
-          organisation: { en: 'University of Galway', ja: 'ゴールウェイ大学' },
-          startYear: 2020,
-          startMonth: 7,
-          endYear: 2022,
-          endMonth: 4,
-        },
-      ],
+      entries: Education.degrees
+        .filter((degree) => degree.startYear >= TIMELINE_FROM_YEAR)
+        .map((degree) => ({ ...degree, organisation: degree.university })),
     },
   ],
 };
