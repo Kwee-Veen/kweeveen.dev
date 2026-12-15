@@ -11,8 +11,8 @@
           </div>
           <div class="muted">{{ degree.university[lang()] }} · <span class="nowrap">{{ degree.startYear }}–{{ degree.endYear }}</span></div>
           <p>{{ degree.focus[lang()] }}</p>
-          <p class="muted">{{ content.highlightsLabel[lang()] }}: {{ degree.highlights[lang()] }}</p>
-          <p class="muted">{{ content.modulesLabel[lang()] }}: {{ degree.modules[lang()] }}</p>
+          <p class="muted">{{ content.highlightsLabel[lang()] }}{{ degree.highlights[lang()] }}</p>
+          <p class="muted">{{ content.modulesLabel[lang()] }}{{ degree.modules[lang()] }}</p>
         </article>
       }
     </div>

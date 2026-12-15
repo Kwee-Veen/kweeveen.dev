@@ -1,5 +1,6 @@
 import { BilingualText } from '../../services/language';
 import { Education } from '../part6-education/part6-content';
+import { TIMELINE_FROM_YEAR } from '../../app.config';
 
 export interface TimelineEntry {
   label: BilingualText;
@@ -61,7 +62,7 @@ export const Timeline: TimelineContent = {
     {
       label: { en: 'Education', ja: '学歴' },
       entries: Education.degrees
-        .filter((degree) => degree.startYear >= 2019) // recent years only
+        .filter((degree) => degree.startYear >= TIMELINE_FROM_YEAR)
         .map((degree) => ({ ...degree, organisation: degree.university })),
     },
   ],
