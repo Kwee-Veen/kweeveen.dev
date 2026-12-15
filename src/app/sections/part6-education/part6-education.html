@@ -1,6 +1,20 @@
 <section id="education" class="page-section">
   <div class="page-section-inner">
-    <h2>Education</h2>
-    <p>Content here...</p>
+    <h2>{{ content.title[lang()] }}</h2>
+
+    <div class="degrees">
+      @for (degree of content.degrees; track degree.label.en) {
+        <article class="degree">
+          <div class="degree-header">
+            <h3>{{ degree.label[lang()] }}</h3>
+            <span class="result">{{ degree.result[lang()] }}</span>
+          </div>
+          <div class="muted">{{ degree.university[lang()] }} · <span class="nowrap">{{ degree.startYear }}–{{ degree.endYear }}</span></div>
+          <p>{{ degree.focus[lang()] }}</p>
+          <p class="muted">{{ content.highlightsLabel[lang()] }}: {{ degree.highlights[lang()] }}</p>
+          <p class="muted">{{ content.modulesLabel[lang()] }}: {{ degree.modules[lang()] }}</p>
+        </article>
+      }
+    </div>
   </div>
 </section>
