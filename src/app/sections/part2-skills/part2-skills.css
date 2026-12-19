@@ -1,0 +1,93 @@
+.groups {
+  display: grid;
+  gap: 16px;
+}
+
+@media (min-width: 800px) {
+  .groups {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.group {
+  padding: 16px 10px;
+  border-radius: 12px;
+  background: var(--color-bg-alt);
+}
+
+/* side padding on phones to keeps room for the longest bar's label */
+@media (min-width: 800px) {
+  .group {
+    padding: 20px;
+  }
+}
+
+.groups h3 {
+  margin: 0 0 8px;
+}
+
+.skill {
+  display: grid;
+  grid-template-columns: 8rem 1fr;
+  gap: 8px;
+  font-size: 0.9rem;
+}
+
+/* rows touch, so each track's year lines look continuous with each other */
+.skill>span {
+  padding: 3px 0;
+}
+
+/* one light line per year, same idea as the timeline grid. The years label lands just after its bar. */
+.track {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  background: repeating-linear-gradient(to right,
+      var(--mat-sys-outline-variant) 0 1px, transparent 1px calc(100% / var(--max-years)));
+}
+
+/* panel-coloured background that hides the year gridline behind the label */
+.years {
+  align-self: stretch;
+  display: flex;
+  align-items: center;
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+  background: var(--color-bg-alt);
+}
+
+.bar {
+  flex-shrink: 0;
+  height: 14px;
+  overflow: hidden;
+}
+
+/* bar background. Dark mode dims the primary colour */
+.bar,
+.legend-colour-box {
+  border-radius: 4px;
+  box-sizing: border-box;
+  border: 1px solid var(--mat-sys-primary);
+  background: light-dark(var(--mat-sys-primary-container),
+      color-mix(in srgb, var(--mat-sys-primary) 35%, var(--color-bg-alt)));
+}
+
+.work { height: 100%; }
+
+.work, .legend-colour-box.work { background: var(--mat-sys-primary); }
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px 12px;
+  flex-wrap: wrap;
+  margin: 0 0 24px;
+  color: var(--color-text-muted);
+}
+
+.legend-colour-box {
+  display: inline-block;
+  width: 14px;
+  height: 14px;
+}
