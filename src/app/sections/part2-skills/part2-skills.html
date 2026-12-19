@@ -1,6 +1,29 @@
 <section id="skills" class="page-section">
   <div class="page-section-inner">
-    <h2>Skills</h2>
-    <p>Content here...</p>
+    <h2>{{ content.title[lang()] }}</h2>
+
+    <p class="legend">
+      <span class="legend-colour-box work"></span>{{ content.legendWork[lang()] }} <span class="legend-colour-box"></span
+      >{{ content.legendProjects[lang()] }}
+    </p>
+
+    <div class="groups" [style.--max-years]="maxYears">
+      @for (group of content.groups; track group.label.en) {
+        <div class="group">
+          <h3>{{ group.label[lang()] }}</h3>
+          @for (skill of group.skills; track skill.name) {
+            <div class="skill">
+              <span>{{ skill.name }}</span>
+              <div class="track">
+                <div class="bar" [style.width.%]="(skill.years / maxYears) * 100">
+                  <div class="work" [style.width.%]="(skill.workYears / skill.years) * 100"></div>
+                </div>
+                <span class="years">{{ skill.years }}{{ content.yearsUnit[lang()] }}</span>
+              </div>
+            </div>
+          }
+        </div>
+      }
+    </div>
   </div>
 </section>
