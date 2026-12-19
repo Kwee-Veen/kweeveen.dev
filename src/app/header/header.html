@@ -13,14 +13,14 @@
   <span class="spacer"></span>
 
   <mat-button-toggle-group class="language-button-group" [value]="language.lang()" 
-    (change)="language.lang.set($event.value)" aria-label="Language / 言語">
+    (change)="language.lang.set($event.value)">
 
-    <mat-button-toggle value="en" class="language-button" aria-label="English">
-       🇬🇧
+    <mat-button-toggle value="en" class="language-button">
+      <img class="flag" src="flags/gb.svg" alt="English">
     </mat-button-toggle>
 
-    <mat-button-toggle value="ja" class="language-button" aria-label="日本語">
-       🇯🇵
+    <mat-button-toggle value="ja" class="language-button">
+      <img class="flag" src="flags/jp.svg" alt="日本語">
     </mat-button-toggle>
 
   </mat-button-toggle-group>
