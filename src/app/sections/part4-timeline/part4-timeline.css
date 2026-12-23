@@ -12,10 +12,12 @@
   /*  '--' defines this like a css variable, to calculate sizes in a few places */
   --month-width: 16px;
 
+  --grid-line: color-mix(in srgb, var(--color-text-muted) 25%, transparent);
+
   /* this background makes the vertical grid lines for the years */
   background: repeating-linear-gradient(
     to right,
-    var(--mat-sys-outline-variant) 0 1px,
+    var(--grid-line) 0 1px,
     transparent 1px calc(var(--month-width) * 12)
   );
 }
@@ -31,7 +33,8 @@
 .year {
   padding-left: 6px;
   width: calc(var(--month-width) * 12);
-  font-size: 0.95rem;
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
   box-sizing: border-box;
   
   /* prevents the years ('2020' label etc) from drifting horizontally if a year gets partly shrunk */
@@ -43,9 +46,9 @@
   position: sticky;
   left: 0;
   width: max-content;
-  margin: 20px 0 6px;
+  margin: 14px 0 4px;
   padding-left: 6px;
-  font-size: 0.95rem;
+  font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
@@ -57,9 +60,10 @@
 /* 'Software Engineer', 'Computer Science (HDip)' etc  */
 .entry {
   margin-right: 2px;
-  padding: 6px 8px;
+  padding: 8px;
   border-radius: 6px;
-  font-size: 0.85rem;
+  font-size: 0.9rem;
+  line-height: 1.3;
   background: var(--mat-sys-primary-container);
   color: var(--mat-sys-on-primary-container);
 }
@@ -67,6 +71,21 @@
 /* 'Dataworks Ltd', 'South East Technological University' etc */
 .organisation {
   display: block;
-  font-size: 0.75rem;
+  font-size: 0.8rem;
   opacity: 0.8;
+}
+
+@media (max-width: 600px) {
+  .timeline {
+    --month-width: 14px;
+  }
+
+  .entry {
+    padding: 6px 5px;
+    font-size: 0.8rem;
+  }
+
+  .organisation {
+    font-size: 0.7rem;
+  }
 }
