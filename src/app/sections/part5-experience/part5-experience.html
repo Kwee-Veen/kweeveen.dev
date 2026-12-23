@@ -1,6 +1,21 @@
 <section id="experience" class="page-section page-section--alt">
   <div class="page-section-inner">
-    <h2>Professional Experience</h2>
-    <p>Content here...</p>
+    <h2>{{ content.title[lang()] }}</h2>
+
+    <div class="cards">
+      @for (job of content.jobs; track job.label.en) {
+        <article class="card">
+          <h3>{{ job.label[lang()] }}</h3>
+          <div class="muted">
+            {{ job.organisation[lang()] }} · <span class="nowrap">{{ job.location[lang()] }}</span> ·
+            <span class="nowrap">{{ dates(job) }}</span>
+          </div>
+          <p>{{ job.summary[lang()] }}</p>
+          @for (highlight of job.highlights; track highlight.en) {
+            <p class="muted">{{ highlight[lang()] }}</p>
+          }
+        </article>
+      }
+    </div>
   </div>
 </section>
