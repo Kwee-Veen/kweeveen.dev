@@ -1,0 +1,44 @@
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 15px;
+}
+
+.button-icon {
+  width: 18px;
+  height: 18px;
+  margin-right: 8px;
+}
+
+.email {
+  margin-top: 15px;
+}
+
+.icon-links {
+  --mat-icon-button-icon-size: 28px;
+  display: flex;
+  gap: 12px;
+  margin-top: 10px;
+  margin-left: 14px;
+}
+
+.link-icon {
+  display: block;
+  object-fit: contain;
+}
+
+/* flips the logos from black to white when in dark mode */
+@media (prefers-color-scheme: dark) {
+  .link-icon {
+    filter: invert(1);
+  }
+}
+
+svg {
+  fill: currentColor;
+}
+
+#contact {
+  padding-top: 46px;
+  padding-bottom: 34px;
+}

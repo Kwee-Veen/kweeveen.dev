@@ -3,10 +3,11 @@
 }
 
 mat-toolbar {
-  /* font-size: 1.05rem; */
   border-bottom: 1px solid var(--mat-sys-outline-variant);
+  /* adds a bit of transparency and blur to the header */
+  background: color-mix(in srgb, var(--mat-sys-surface) 75%, transparent);
+  backdrop-filter: blur(12px);
 }
-
 
 :host {
   position: sticky;
@@ -14,11 +15,6 @@ mat-toolbar {
   z-index: 1000;
   display: block;
   width: 100%;
-  transition: transform 200ms ease;
-}
-
-:host(.header--hidden) { 
-  transform: translateY(-100%); 
 }
 
 /* makes the nav links disappear on small screens or mobiles */

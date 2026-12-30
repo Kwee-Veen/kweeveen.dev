@@ -1,6 +1,5 @@
 import { Component, signal } from '@angular/core';
 import { Header } from './header/header';
-import { Footer } from './footer/footer';
 import { CommonModule } from '@angular/common';
 import { Part1Summary } from './sections/part1-summary/part1-summary';
 import { Part2Skills } from './sections/part2-skills/part2-skills';
@@ -14,7 +13,6 @@ import { Part7Contact } from './sections/part7-contact/part7-contact';
   imports: [
     CommonModule,
     Header, 
-    Footer, 
     Part1Summary,
     Part2Skills,
     Part3Projects,
