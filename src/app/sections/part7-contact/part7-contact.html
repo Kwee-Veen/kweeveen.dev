@@ -1,6 +1,33 @@
 <section id="contact" class="page-section page-section--alt">
   <div class="page-section-inner">
-    <h2>CV & Contact</h2>
-    <p>Content here...</p>
+    <h2>{{ content.title[lang()] }}</h2>
+
+    <div class="buttons">
+      @for (cv of content.cvs[lang()]; track cv.href) {
+      <a mat-flat-button [href]="cv.href" download>
+        <svg matButtonIcon class="button-icon" viewBox="0 0 24 24">
+          <path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z" />
+        </svg>
+        {{ cv.label }}
+      </a>
+      }
+    </div>
+      
+    <div class="email">
+      <button mat-stroked-button (click)="copyEmail()">
+        <svg matButtonIcon class="button-icon" viewBox="0 0 24 24">
+          <path d="M16 1H4c-1.1 0-2 .9-2 2v14h2V3h12V1zm3 4H8c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h11c1.1 0 2-.9 2-2V7c0-1.1-.9-2-2-2zm0 16H8V7h11v14z" />
+        </svg>
+        {{ emailAddress }}
+      </button>
+    </div>
+
+    <div class="icon-links">
+      @for (link of content.links; track link.href) {
+      <a mat-icon-button [href]="link.href" target="_blank">
+        <img class="link-icon" [src]="link.icon" [alt]="link.label">
+      </a>
+      }
+    </div>
   </div>
 </section>

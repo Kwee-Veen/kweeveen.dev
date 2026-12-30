@@ -38,8 +38,12 @@ yarn-error.log
 testem.log
 /typings
 __screenshots__/
-.env
+.env*
+.vercel/*
 
 # System files
 .DS_Store
 Thumbs.db
+.vercel
+.env*
+!.env-example
