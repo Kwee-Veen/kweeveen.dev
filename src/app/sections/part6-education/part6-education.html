@@ -2,12 +2,12 @@
   <div class="page-section-inner">
     <h2>{{ content.title[lang()] }}</h2>
 
-    <div class="degrees">
+    <div class="cards">
       @for (degree of content.degrees; track degree.label.en) {
-        <article class="degree">
-          <div class="degree-header">
+        <article class="card">
+          <div class="card-header">
             <h3>{{ degree.label[lang()] }}</h3>
-            <span class="result">{{ degree.result[lang()] }}</span>
+            <span class="pill">{{ degree.result[lang()] }}</span>
           </div>
           <div class="muted">{{ degree.university[lang()] }} · <span class="nowrap">{{ degree.startYear }}–{{ degree.endYear }}</span></div>
           <p>{{ degree.focus[lang()] }}</p>
