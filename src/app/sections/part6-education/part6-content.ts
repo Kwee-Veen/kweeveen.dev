@@ -38,8 +38,8 @@ export const Education: EducationContent = {
         ja: '他分野の学士号取得者を対象とした、ソフトウェア開発者養成課程（学士レベル）。',
       },
       highlights: {
-        en: '6-month placement at Dataworks · Studied while working full-time throughout · Red Hat-nominated final year project',
-        ja: 'Dataworksでの6ヶ月のインターンシップ／在学中は常にフルタイム勤務と両立／卒業プロジェクトがRed Hat最優秀賞にノミネート',
+        en: '6-month placement at Dataworks · Studied while working full-time throughout · Shortlisted (top 5) for the Red Hat-sponsored best final year project award',
+        ja: 'Dataworksでの6ヶ月のインターンシップ／在学中は常にフルタイム勤務と両立／Red Hat協賛の最優秀卒業プロジェクト賞で最終候補5名に選出',
       },
       modules: {
         en: 'Full Stack Development · Mobile Application Development · DevOps',
@@ -50,7 +50,7 @@ export const Education: EducationContent = {
       label: { en: 'Biomedical Sciences (MSc)', ja: '修士（生物医学）' },
       university: { en: 'University of Galway', ja: 'ゴールウェイ大学（UG）' },
       startYear: 2020,
-      startMonth: 7,
+      startMonth: 9,
       endYear: 2022,
       endMonth: 4,
       result: { en: 'First class honours · 77% · ranked 2nd of 30', ja: '最上位評価（77%）・30人中2位' },

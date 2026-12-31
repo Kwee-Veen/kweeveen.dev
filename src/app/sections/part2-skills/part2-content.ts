@@ -37,10 +37,10 @@ export const Skills: SkillsContent = {
     {
       label: { en: 'Frameworks', ja: 'フレームワーク' },
       skills: [
-        { name: 'Node', years: 2.75, workYears: 2 },
         { name: 'Angular', years: 2.25, workYears: 2 },
         { name: '.NET', years: 2, workYears: 2 },
         { name: 'Flutter', years: 1.5, workYears: 0 },
+        { name: 'Node', years: 0.75, workYears: 0 },
         { name: 'Svelte', years: 0.5, workYears: 0 },
         { name: 'Jetpack Compose', years: 0.5, workYears: 0 },
       ],
@@ -56,10 +56,10 @@ export const Skills: SkillsContent = {
     {
       label: { en: 'Tools', ja: 'ツール' },
       skills: [
-        { name: 'Power Platform', years: 1, workYears: 1 },
         { name: 'Claude Code', years: 1, workYears: 0.75 },
         { name: 'Figma', years: 1, workYears: 0.5 },
         { name: 'Copilot', years: 0.75, workYears: 0.75 },
+        { name: 'Power Platform', years: 0.5, workYears: 0.5 },
       ],
     },
 
@@ -67,9 +67,9 @@ export const Skills: SkillsContent = {
       label: { en: 'Cloud & DevOps', ja: 'クラウド・DevOps' },
       skills: [
         { name: 'Git', years: 3.25, workYears: 2 },
-        { name: 'Azure', years: 2, workYears: 2 },
         { name: 'Azure DevOps', years: 2, workYears: 2 },
         { name: 'Vercel', years: 1.75, workYears: 0 },
+        { name: 'IIS', years: 1, workYears: 1 },
         { name: 'AWS', years: 0.5, workYears: 0 },
       ],
     },

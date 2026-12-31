@@ -31,8 +31,8 @@ export const Experience: ExperienceContent = {
       startYear: 2024,
       startMonth: 6,
       summary: {
-        en: 'Full-stack developer on the development team, building Angular, .NET, SQL and Azure apps for life science clients.',
-        ja: '開発チームに所属し、ライフサイエンス業界のクライアント向けアプリをフルスタック開発（Angular、.NET、SQL、Azure）。',
+        en: 'Full-stack developer on the development team, building Angular, .NET and SQL Server apps for life science clients.',
+        ja: '開発チームに所属し、ライフサイエンス業界のクライアント向けアプリをフルスタック開発（Angular、.NET、SQL Server）。',
       },
       highlights: [
         {
@@ -44,8 +44,8 @@ export const Experience: ExperienceContent = {
           ja: '製薬クライアント向けに、承認フローやPower BIレポートを備えたPower Platformアプリを複数開発',
         },
         {
-          en: 'Built and deployed internal systems on IIS, including change control, financial reporting and SDLC tracking, plus AI automations.',
-          ja: '変更管理、財務レポート、SDLC管理などの社内システムを開発しIISでデプロイ。AI自動化も構築',
+          en: 'Rebuilt the timesheet system, extended change control, finance and SDLC systems, and handled IIS test deployments and AI automations.',
+          ja: '社内のタイムシートを再構築し、変更管理・財務・SDLC管理システムを改修。IIS検証環境へのデプロイとAI自動化も担当',
         }
       ],
     },
