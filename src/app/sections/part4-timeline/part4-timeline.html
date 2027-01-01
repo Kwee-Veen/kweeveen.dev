@@ -3,10 +3,11 @@
     <h2>{{ content.title[lang()] }}</h2>
 
     <div class="timeline-container">
-      <div class="timeline">
+      <div class="timeline" [style.--current-month]="currentMonth">
         <div class="time-axis">
           @for (year of years; track year) {
-            <span class="year">{{ year }}</span>
+            <!-- the newest year's label is only shown after March (it's too narrow to fit before then) -->
+            <span class="year">{{ year === currentYear && currentMonth < 3 ? '' : year }}</span>
           }
         </div>
 
