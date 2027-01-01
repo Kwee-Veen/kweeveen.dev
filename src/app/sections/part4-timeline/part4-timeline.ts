@@ -12,8 +12,8 @@ export class Part4Timeline {
   protected lang = inject(Language).lang;
   protected readonly content: TimelineContent = Timeline;
 
-  private readonly currentYear = new Date().getFullYear();
-  private readonly currentMonth = new Date().getMonth() + 1; // the +1 accounts for the fact that getMonth() returns 0-11
+  protected readonly currentYear = new Date().getFullYear();
+  protected readonly currentMonth = new Date().getMonth() + 1; // the +1 accounts for the fact that getMonth() returns 0-11
 
   protected readonly years = this.yearsToShow();
 
@@ -27,10 +27,10 @@ export class Part4Timeline {
     return `${newestColumn} / ${oldestColumn + 1}`; // the +1 accounts for the end column; it'd otherwise be excluded.
   }
 
-  // Newest first: December of the current year is column 1
+  // Newest first: the current month is column 1 (the + 1 is because CSS grid columns start at 1)
   private monthColumn(year: number, month: number): number {
     const yearsAgo = this.currentYear - year;
-    return yearsAgo * 12 + (13 - month);
+    return yearsAgo * 12 + (this.currentMonth - month + 1);
   }
 
   private yearsToShow(): number[] {

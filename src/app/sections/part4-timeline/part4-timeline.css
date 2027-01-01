@@ -7,32 +7,26 @@
 }
 
 .timeline {
+  position: relative;
   width: max-content;
+  padding-top: 1.25rem;
 
   /*  '--' defines this like a css variable, to calculate sizes in a few places */
   --month-width: 16px;
-
-  --grid-line: color-mix(in srgb, var(--color-text-muted) 25%, transparent);
-
-  /* this background makes the vertical grid lines for the years */
-  background: repeating-linear-gradient(
-    to right,
-    var(--grid-line) 0 1px,
-    transparent 1px calc(var(--month-width) * 12)
-  );
 }
 
+/* sits behind the tracks at full height, so each year's border makes a  grid line */
 .time-axis {
+  position: absolute;
+  inset: 0;
   display: flex;
-
-  /* these allow years to shrink width-wise, for example to show half-years*/
-  contain: inline-size;
   overflow: hidden;
 }
 
 .year {
   padding-left: 6px;
   width: calc(var(--month-width) * 12);
+  border-left: 1px solid color-mix(in srgb, var(--color-text-muted) 25%, transparent);
   font-size: 0.85rem;
   color: var(--color-text-muted);
   box-sizing: border-box;
@@ -41,18 +35,26 @@
   flex-shrink: 0;
 }
 
+/* the newest year only runs up to the current month */
+.year:first-child {
+  width: calc(var(--month-width) * var(--current-month));
+  border-left: none;
+}
+
 /* 'Work' and 'Education' labels. Sticky so they don't scroll. */
 .track-label {
   position: sticky;
   left: 0;
   width: max-content;
   margin: 14px 0 4px;
+  background: var(--color-bg-alt); /* stops the grid lines showing through the text */
   padding-left: 6px;
   font-size: 0.85rem;
   color: var(--color-text-muted);
 }
 
 .track {
+  position: relative; /* keeps the entries in front of the grid lines */
   display: grid;
   grid-auto-columns: var(--month-width);
 }
